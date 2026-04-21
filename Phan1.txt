@@ -1,0 +1,8 @@
+1. Phân tích kịch bản lỗi (Scenario Analysis)
+Nếu không cấu hình chuẩn kiến thức Web cơ bản (Session 12), hệ thống sẽ gặp các lỗi phổ biến sau:
+
+Lỗi 1: Sai thư mục tĩnh (404 Not Found cho ảnh). Nếu bạn đặt ảnh đại diện ở src/main/resources/images thay vì src/main/resources/static/images, Spring Boot sẽ không thể map URL để hiển thị ảnh lên trình duyệt. Giao diện sẽ bị vỡ hoặc hiện icon ảnh lỗi.
+
+Lỗi 2: Thiếu Dependency Thymeleaf. Nếu trong build.gradle chỉ khai báo spring-boot-starter-web mà quên spring-boot-starter-thymeleaf, Spring Boot sẽ không hiểu các file HTML trong thư mục templates. Khi Controller trả về tên view (ví dụ: return "list";), ứng dụng sẽ báo lỗi 404 hoặc lỗi không tìm thấy ViewResolver.
+
+Lỗi 3: Xung đột Port mạng. Nếu quên cấu hình server.port=8081 trong application.properties, ứng dụng sẽ chạy trên cổng mặc định 8080. Nếu máy bạn đang chạy một ứng dụng khác (như Tomcat cũ, Oracle DB) ở cổng 8080, dự án sẽ crash ngay khi khởi động với thông báo: "Web server failed to start. Port 8080 was already in use."
